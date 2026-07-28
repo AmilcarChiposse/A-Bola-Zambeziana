@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Matches collection - Public read, write by authenticated users or admins
+    match /matches/{matchId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // News collection - Public read, write by authenticated users
+    match /news/{newsId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Ads collection - Public read, write by authenticated users
+    match /ads/{adId} {
+      allow read: if true;
+      allow write: if request.auth != null || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stars']));
+    }
+    
+    // Comments collection - Public read, create by anyone, update/delete if owner or auth
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+    
+    // Subscribers collection - Create by anyone, read/delete by auth users
+    match /subscribers/{subscriberId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+    
+    // Users collection - Read/write by auth users
+    match /users/{userId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

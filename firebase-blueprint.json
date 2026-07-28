@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "matches": {
+      "title": "Matches",
+      "description": "Sports matches and confrontations in Zambézia leagues",
+      "type": "object",
+      "properties": {
+        "home": { "type": "string", "description": "Home team name" },
+        "away": { "type": "string", "description": "Away team name" },
+        "score": { "type": "string", "description": "Current score e.g. 2 - 1" },
+        "leagueKey": { "type": "string", "description": "League identifier e.g. provincial-a" },
+        "leagueName": { "type": "string", "description": "Full league name" },
+        "status": { "type": "string", "enum": ["Finalizado", "Ao Vivo", "Por Realizar"], "description": "Match status" },
+        "matchState": { "type": "string", "enum": ["Ativo", "Cancelado", "Por Definir"], "description": "Match state" },
+        "matchDate": { "type": "string", "description": "Match date YYYY-MM-DD" },
+        "matchTime": { "type": "string", "description": "Match time HH:mm" },
+        "referee": { "type": "string", "description": "Referee name" },
+        "matchJornada": { "type": "string", "description": "Jornada title" },
+        "group": { "type": "string", "description": "Group name" },
+        "lineup": { "type": "object", "description": "Team lineup by positions" },
+        "matchDetails": { "type": "object", "description": "Stats like possession, shots, corners, cards" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["home", "away", "score", "leagueKey", "status"]
+    },
+    "news": {
+      "title": "News",
+      "description": "Featured news and sports articles",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "News headline" },
+        "desc": { "type": "string", "description": "Summary description" },
+        "content": { "type": "string", "description": "Full article body" },
+        "img": { "type": "string", "description": "Image URL" },
+        "featured": { "type": "boolean", "description": "Whether featured on top" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" },
+        "authorUid": { "type": "string", "description": "Author UID" }
+      },
+      "required": ["title", "desc"]
+    },
+    "ads": {
+      "title": "Ads",
+      "description": "Sponsor advertisements and promos",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Sponsor/Ad title" },
+        "desc": { "type": "string", "description": "Short description" },
+        "imageUrl": { "type": "string", "description": "Banner image URL" },
+        "linkText": { "type": "string", "description": "CTA button label" },
+        "url": { "type": "string", "description": "Destination link" },
+        "stars": { "type": "number", "description": "Star rating" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["title", "desc"]
+    },
+    "comments": {
+      "title": "Comments",
+      "description": "Community comments and discussion",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Author name" },
+        "text": { "type": "string", "description": "Comment content" },
+        "userId": { "type": "string", "description": "Auth user ID if logged in" },
+        "likes": { "type": "number", "description": "Like count" },
+        "replies": { "type": "array", "description": "List of replies" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["name", "text"]
+    },
+    "subscribers": {
+      "title": "Subscribers",
+      "description": "Newsletter email subscribers",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Subscriber email address" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["email"]
+    },
+    "users": {
+      "title": "Users",
+      "description": "User profiles and permissions",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "User email" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role" },
+        "createdAt": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["email"]
+    }
+  }
+}

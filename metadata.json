@@ -1,0 +1,6 @@
+{
+  "name": "A Bola Zambéziana - Portal Desportivo Firebase",
+  "description": "Portal oficial de desporto da Província da Zambézia integrado com Firebase Firestore para dados em tempo real, autenticação de utilizadores e gestão de novidades e partidas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
